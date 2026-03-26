@@ -1,0 +1,48 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', function () {
+    //return view('welcome');
+    return view('login');
+});
+
+// contoh route yang mengarah ke konten statis
+Route::get('/selamat', function () {
+    return view('selamat',['nama'=>'Farel Prayoga']);
+});
+
+Route::get('/utama', function () {
+    return view('layout',['nama'=>'Farel Prayoga','title'=>'Halaman Utama']);
+});
+
+// contoh route tanpa view, hanya controller
+Route::get('/contoh1', [App\Http\Controllers\Contoh1Controller::class,'show']);
+
+// contoh route tanpa view, hanya controller dengan membagi layout 
+Route::get('/contoh2', [App\Http\Controllers\Contoh2Controller::class,'show']);
+
+// contoh route coa
+Route::get('/coa', [App\Http\Controllers\CoaController::class,'index']);
+
+// login customer
+Route::get('/depan', [App\Http\Controllers\KeranjangController::class, 'daftarbarang']);
+Route::get('/login', [App\Http\Controllers\AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'login']);
+Route::get('/logout', function () {
+    Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/login');
+})->name('logout');
